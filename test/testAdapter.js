@@ -3,7 +3,7 @@
 /* jslint node: true */
 /* jshint expr: true*/
 'use strict';
-const expect = require('chai').expect;
+const assert = require('node:assert');
 const setup = require('@iobroker/legacy-testing');
 const dgram  = require('dgram');
 
@@ -125,13 +125,13 @@ describe(`Test ${adapterShortName} adapter`, function () {
     it(`Test ${adapterShortName} adapter: Check if adapter started`, done => {
         checkConnectionOfAdapter(res => {
             res && console.log(res);
-            expect(res).not.to.be.equal('Cannot check connection');
+            assert.notStrictEqual(res, 'Cannot check connection');
             done();
         });
     }).timeout(60000);
 
     it(`Test ${adapterShortName} adapter: test HOME protocol`, done => {
-        expect(sendMessage).to.be.ok;
+        assert.ok(sendMessage);
         sendMessage(Buffer.from('1_0005_1_801845670767_1_1', 'ascii'), 15000, '127.0.0.1');
         checkValueOfState('ekey.0.devices.127_0_0_1.user', '0005', () => {
             checkValueOfState('ekey.0.devices.127_0_0_1.relay', '1', () => {
@@ -142,7 +142,7 @@ describe(`Test ${adapterShortName} adapter`, function () {
 
     /*it('Test ' + adapterShortName + ' adapter: test Multi protocol', done => {
         this.timeout(1000);
-        expect(sendMessage).to.be.ok;
+        assert.ok(sendMessage);
         sendMessage(Buffer.from('1 0003 -----JOSEF 1 7 2 80131004120001 -GAR 1 -', 'ascii'), 15000, '127.0.0.1');
         checkValueOfState('ekey.0.devices.127_0_0_1.user', '0003', () => {
             checkValueOfState('ekey.0.devices.127_0_0_1.fs_name', '-GAR', () => {
@@ -153,7 +153,7 @@ describe(`Test ${adapterShortName} adapter`, function () {
 
     /*it('Test ' + adapterShortName + ' adapter: test RARE protocol', done => {
         this.timeout(1000);
-        expect(sendMessage).to.be.ok;
+        assert.ok(sendMessage);
         sendMessage(Buffer.from([
             0, 0, 0, 3, // version
             0, 0, 0, 0x88, // open door with finger
