@@ -22,6 +22,7 @@ const adapterName = require('./package.json').name.split('.').pop();
 let   devices     = {};
 let   UdpServer   = require('./lib/udp');
 let   SerialServer= require('./lib/serial');
+const { registerUsedResource } = require('./lib/usedResources');
 let   timeout     = null;
 let   mServer     = null;
 let   sServer     = null;
@@ -767,6 +768,8 @@ function startServer() {
         });
 
         mServer.on('debug', message => adapter.log.info(message));
+        mServer.on('listening', address =>
+            registerUsedResource(adapter, 'udpPort', { port: address.port, bind: address.address }).catch(() => {}));
         mServer.start();
     }
     const serial = adapter.config.devices.find(device => device.serial);
@@ -796,6 +799,11 @@ function startServer() {
         sServer.on('debug', message => adapter.log.debug(message));
         sServer.on('info', message => adapter.log.info(message));
         sServer.on('warn', message => adapter.log.warn(message));
+        sServer.on('open', path =>
+            registerUsedResource(adapter, 'serialPort', {
+                port: path,
+                baudRate: parseInt(adapter.config.serialBaudrate, 10) || 9600,
+            }).catch(() => {}));
         sServer.start();
     }
 }
