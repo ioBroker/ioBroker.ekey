@@ -1,8 +1,21 @@
 {
   "common": {
     "name": "ekey",
-    "version": "1.2.3",
+    "version": "1.3.0",
     "news": {
+      "1.3.0": {
+        "en": "Adapter requires js-controller >= 6.0.11 now.\nMigrated deploy to npm Trusted Publishing using ioBroker/testing-action-deploy (#63)\nThe used UDP port and the serial port are reported to js-controller 8, which warns when a port is used twice",
+        "de": "Adapter benötigt jetzt js-controller >= 6.0.11.\nDeploy mit ioBroker/testing-action-deploy zu npm Trusted Publishing migriert (#63)\nDer benutzte UDP-Port und der serielle Port werden an js-controller 8 gemeldet, der warnt, wenn ein Port doppelt benutzt wird",
+        "ru": "Теперь для адаптера требуется js-контроллер >= 6.0.11.\nПеренесено развертывание в npm Trusted Publishing с использованием IOBroker/Testing-Action-Deploy (#63)\nИспользуемый порт UDP и последовательный порт передаются в js-controller 8, который предупреждает, если порт используется дважды",
+        "pt": "O adaptador exige js-controller >= 6.0.11.\nMigrou o deploy para o npm Trusted Publishing usando IObroker/testing-action-deploy (#63)\nAs portas UDP e serial usadas são relatadas ao js-controller 8, que avisa quando uma porta é usada duas vezes",
+        "nl": "Voor de adapter is nu een js-controller >= 6.0.11 nodig.\nImplementatie gemigreerd naar npm Trusted Publishing met behulp van IOBroker/Testing-Action-Deploy (#63)\nDe gebruikte UDP-poort en de seriële poort worden gerapporteerd aan js-controller 8, die waarschuwt wanneer een poort twee keer wordt gebruikt",
+        "fr": "Adapter nécessite JS-Controller >= 6.0.11.\nDéploiement migré vers npm Trusted Publishing via IOBroker/Testing-Action-Deploy (#63)\nLes ports UDP et série utilisés sont signalés à JS-Controller 8, qui avertit en cas de double utilisation",
+        "it": "Adapter richiede js-controller >= 6.0.11 ora.\nImplementazione migrata a npm Trusted Publishing con IObroker/Testing-Action-Deploy (#63)\nLe porte UDP e seriali usate vengono segnalate a js-controller 8, che avvisa se una porta è usata due volte",
+        "es": "El adaptador ahora requiere js-controller >= 6.0.11.\nMigró el despliegue a npm Trusted Publishing con IOBroker/Testing-Action-Deploy (#63)\nEl puerto UDP y el puerto serie usados se envían al js-controller 8, que avisa cuando un puerto se usa dos veces",
+        "pl": "Adapter wymaga teraz js-controller >= 6.0.11.\nWdrożenie przeniesiono do npm Trusted Publishing przy użyciu ioBroker/testing-action-deploy (#63)\nUżywany port UDP i port szeregowy są zgłaszane do js-controller 8, który ostrzega, gdy port jest używany dwukrotnie",
+        "uk": "Для адаптера зараз потрібен js-контролер >= 6.0.11.\nПеренесено розгортання до довіреної публікації npm за допомогою IObroker/Testing-Action-Deploy (#63)\nВикористовуваний порт UDP та послідовний порт повідомляються js-controller 8, який попереджає, коли порт використовується двічі",
+        "zh-cn": "适配器现在需要 js-controller >= 6.0.11。\n使用 iobroker/Testing-Action-Deploy 将部署迁移到 npm 可信发布 (#63)\n使用的 UDP 端口和串行端口将报告给 js-controller 8，当一个端口被使用两次时，它会发出警告"
+      },
       "1.2.3": {
         "en": "Added `net` protocol support\nAdded serial port support",
         "de": "Net Protokoll Unterstützung\nUnterstützung für serielle Ports",
